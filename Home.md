@@ -25,3 +25,17 @@ Now, we are ready to build the networks.
 1. Run the command `qsub configuration/build_student_network.pbs`. The `qsub` command submits a pbs job to the compute nodes. It can be run from any directory, obviously changing the path to the `pbs` script as necessary. When run from the root of the repository, the command is as given.
 1. After the job finishes running, two files will be output in the directory from which you ran the `qsub` command. One contains text output to standard output during the job and should contain the network. The other file contains text output to standard error during the job and should be empty. If it is not, troubleshoot as necessary.
 1. Move the output student network file to your data directory and name it `student_network.txt`.
+
+> Note: Alternative weighting functions are listed in `src/weighting_function.hpp`. You can choose between these weighting functions by passing a command line option `--weighting_function=<name of weighting function>` The names of the weighting functions are simply the function names as listed in `src/weighting_function.hpp`.
+
+## Running analysis on the network
+I provide several analysis binaries with this code.
+
+* `degree_summation` Outputs a list of student IDs along with the summation of their edges for the unweighted and weighted network.
+* `individual_distances` Outputs a list of student id => list of weighted and unweighted distances to all other students in network for Musical Theatre, General Studies, and Philosophy student.
+* `individual_network` Outputs one files for each Musical Theatre, General Studies, or Philosophy student  containing every other individual to which they are directly connected and the weight of the connection.
+* `reduce_network` Outputs weighted and unweighted "reduced" networks, where nodes correspond to specific segments: major1, school, and ethnicity. That is, instead of students being vertices in the network, a major, e.g. Philosophy will be a vertex and includes the connections of all students who were Philosophy majors.
+
+A single pbs file `configuration/degree_summation.pbs` is provided as an example of how one would run the `degree_summation` binary. Simply changing the `BINARY_NAME` variable should be sufficient to run the other binaries.
+
+These binaries output data in a directory called `generated${PBS_JOBID}/` where `${PBS_JOBID}` is the job ID given by Flux. These `generated${PBS_JOBID}/` directories are created under `data/`, which is assumed to be a sibling directory of the git repository.
